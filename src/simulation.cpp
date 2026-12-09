@@ -1,5 +1,6 @@
 #include "simulation.h"
 #include <iostream>
+#include <iomanip>
 #include <cmath>
 #include <random>
 #include <chrono>
@@ -27,35 +28,26 @@ double Simulation::footprint() {
     return std::abs(max_x-min_x)*std::abs(max_y-min_y);
 }
 
-void Simulation::add_rectangle(Rec rect){
+bool Simulation::overlaps_with_none(Rec rect){
     bool is_not_overlapping = true;
     for (int i=0; i < m_recs.size(); i++){
         if (!rect.is_not_overlapping(m_recs[i])){
             is_not_overlapping = false;
         }
     }
-    if (is_not_overlapping){
+    return is_not_overlapping;
+}
+
+void Simulation::add_rectangle(Rec rect){
+    if (overlaps_with_none(rect)){
         m_recs.push_back(rect);
-    }
-    else {
-        std::cout << "Rectangle this size not allowed here\n";
     }
 }
 
-bool Simulation::add_rectangle_by_coords(double x_0, double y_0, double w, double h){
+void Simulation::add_rectangle_by_coords(double x_0, double y_0, double w, double h){
     Rec rect(x_0, y_0, w, h);
-    bool is_not_overlapping = true;
-    for (int i=0; i < m_recs.size(); i++){
-        if (!rect.is_not_overlapping(m_recs[i])){
-            is_not_overlapping = false;
-        }
-    }
-    if (is_not_overlapping){
+    if (overlaps_with_none(rect)){
         m_recs.push_back(rect);
-        return true;
-    }
-    else {
-        return false;
     }
 }
 
@@ -65,18 +57,68 @@ void Simulation::add_random_rectangle(double max_size){
     bool is_added = false;
     int i = 0;
     while ((!is_added)&&(i < 1000)){
-        std::mt19937 generator;
+        std::mt19937 generator(std::chrono::system_clock::now().time_since_epoch().count());
         std::uniform_real_distribution<double> distribution(minimum,maximum);
-        generator.seed(std::chrono::system_clock::now().time_since_epoch().count());
-        double x = distribution(generator);
-        double y = distribution(generator);
-        double w = distribution(generator);
-        double h = distribution(generator);
-        if ((add_rectangle_by_coords(x,y,w,h))&&(x+w<maximum)&&(y-h>minimum)){
+        double x_0 = distribution(generator);
+        double y_0 = distribution(generator);
+        double w = std::abs(distribution(generator));
+        double h = std::abs(distribution(generator));
+        Rec rect(x_0, y_0, w, h);
+        if (overlaps_with_none(rect)&&(x_0+w<maximum)&&(y_0-h>minimum)){
+            m_recs.push_back(rect);
             is_added = true;
+        }
+
+    }
+}
+
+bool Simulation::move_random(double max_vertical_movement){
+    bool has_moved = false;
+
+    std::mt19937 generator(std::chrono::system_clock::now().time_since_epoch().count());
+    std::uniform_int_distribution<> distribution_rec(0,m_recs.size()-1);
+    std::uniform_int_distribution<> distribution_move(1,3);
+    int random_rec1_index = distribution_rec(generator);
+    int move = distribution_move(generator);
+
+    if (move == 1){
+        std::uniform_int_distribution<> distribution_move_vertical(0,3);
+        std::uniform_real_distribution<double> distribution_movement(0,max_vertical_movement);
+        int direction = distribution_move_vertical(generator);
+        double movement = distribution_movement(generator);
+        m_recs[random_rec1_index].move_vertical(direction,movement);
+        if (!overlaps_with_none(m_recs[random_rec1_index])){
+            has_moved = true;
+        }
+        else {
+            m_recs[random_rec1_index].move_vertical(direction,-movement);
+        }
+    }
+
+    else if (move == 2){
+        m_recs[random_rec1_index].rotate();
+        if (overlaps_with_none(m_recs[random_rec1_index])){
+            has_moved = true;
+        }
+        else {
+            m_recs[random_rec1_index].rotate();
+        }
+    }
+
+    else {
+        int random_rec2_index = distribution_rec(generator);
+        m_recs[random_rec1_index].swap(m_recs[random_rec2_index]);
+        if (overlaps_with_none(m_recs[random_rec1_index])){
+            has_moved = true;
+        }
+        else {
+            m_recs[random_rec1_index].swap(m_recs[random_rec2_index]);
         }
     }
 
 
-
+    return has_moved;
 }
+
+
+

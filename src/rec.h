@@ -1,4 +1,3 @@
-#include <string>
 
 class Rec{
     public:
@@ -14,7 +13,7 @@ class Rec{
         double min_y() const;
         void print() const;
         void rotate();
-        void move(std::string direction, double amount);
+        void move_vertical(int direction, double amount);
         void swap(Rec& other);
         bool is_not_overlapping(Rec& other);
 };

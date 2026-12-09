@@ -1,13 +1,18 @@
 #include<iostream>
 #include "simulation.h"
 
-int main(){
-    Rec test1(2,1,4,2);
-    Rec test2(10,1,4,2);
+int main(int argc, char *argv[]){
     Simulation sim;
-    sim.add_rectangle(test1);
-    sim.add_random_rectangle(10);
-    sim.add_rectangle(test2);
-    sim.add_rectangle_by_coords(8,2,5,1);
+    for (int i = 0; i<std::stoi(argv[1]); i++){
+        sim.add_random_rectangle(std::stod(argv[2]));
+    }
+
     sim.print_all();
+
+    for (int i = 0; i < 10000; i++){
+        sim.move_random(1.0);
+    }
+    
+    sim.print_all();
+    
 }

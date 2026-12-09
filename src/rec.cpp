@@ -1,6 +1,5 @@
 #include "rec.h"
 #include <iostream>
-#include <string>
 
 Rec::Rec(double x_0, double y_0, double w, double h):
     m_x_0 { x_0 },
@@ -39,17 +38,17 @@ void Rec::rotate(){
 
 }
 
-void Rec::move(std::string direction, double amount){
-    if (direction == "left"){
+void Rec::move_vertical(int direction, double amount){
+    if (direction == 0){ //left
         m_x_0 -= amount;
     }
-    else if (direction == "up"){
+    else if (direction == 1){ //up
         m_y_0 += amount;
     }
-    else if (direction == "right"){
+    else if (direction == 2){ //right
         m_x_0 += amount;
     }
-    else if (direction == "down"){
+    else if (direction == 3){ //down
         m_y_0 -= amount;
     }
 }
