@@ -27,18 +27,16 @@ double Rec::min_y() const{
 }
 
 void Rec::print() const{
-    std::cout << "top left corner: (" << m_x_0 << ", " << m_y_0 << ") width: " << m_w << " height: " << m_h << "\n"; 
+    std::cout << m_x_0 << "\t" << m_y_0 << "\t" << m_w << "\t" << m_h << "\n"; 
 }
 
 void Rec::rotate(){
-    if (m_h > m_w){
-        m_y_0 -= m_w/2.0;
-        m_x_0 += m_h/2.0;
-    }
-    else {
-        m_y_0 += m_w/2.0;
-        m_x_0 -= m_h/2.0;
-    }
+    m_y_0 -= m_w/2.0 - m_h/2.0;
+    m_x_0 += m_h/2.0 - m_w/2.0;
+    double new_h = m_w;
+    m_w = m_h;
+    m_h = new_h;
+
 }
 
 void Rec::move(std::string direction, double amount){
