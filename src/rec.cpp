@@ -73,7 +73,7 @@ void Rec::swap(Rec& other){
 
 bool Rec::is_not_overlapping(Rec& other){
     if (&other == this){
-        return false;
+        return true;
     }
     else if (max_x() < other.min_x()){
         return true;
