@@ -70,3 +70,24 @@ void Rec::swap(Rec& other){
     m_w = new_w;
     m_h = new_h;
 }
+
+bool Rec::is_not_overlapping(Rec& other){
+    if (&other == this){
+        return false;
+    }
+    else if (max_x() < other.min_x()){
+        return true;
+    }
+    else if (min_x() > other.max_x()){
+        return true;
+    }
+    else if (min_y() > other.max_y()){
+        return true;
+    }
+    else if (max_y() < other.min_y()){
+        return true;
+    }
+    else {
+        return false;
+    }
+}

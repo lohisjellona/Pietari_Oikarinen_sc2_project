@@ -16,4 +16,5 @@ class Rec{
         void rotate();
         void move(std::string direction, double amount);
         void swap(Rec& other);
+        bool is_not_overlapping(Rec& other);
 };
