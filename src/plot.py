@@ -2,8 +2,10 @@ import numpy as np
 import matplotlib.patches as mp
 import matplotlib.pyplot as plt
 
-rectangles = np.loadtxt("../run/output.dat")
+rectangles = np.loadtxt("../run/output.dat",skiprows=1)
 
+lims1 = np.loadtxt("../run/output.dat", max_rows=1)
+lims = lims1/1.8
 
 artists = []
 fig,axs = plt.subplots(1,2)
@@ -20,8 +22,8 @@ for rect in rectangles:
 
 
 
-axs[0].set_xlim(-10,10)
-axs[0].set_ylim(-10,10)
-axs[1].set_xlim(-10,10)
-axs[1].set_ylim(-10,10)
+axs[0].set_xlim(-lims,lims)
+axs[0].set_ylim(-lims,lims)
+axs[1].set_xlim(-lims,lims)
+axs[1].set_ylim(-lims,lims)
 plt.show()
