@@ -2,9 +2,9 @@ import numpy as np
 import matplotlib.patches as mp
 import matplotlib.pyplot as plt
 
-rectangles = np.loadtxt("../run/output.dat",skiprows=1)
+rectangles = np.loadtxt("../run/output_rects.dat",skiprows=1)
 
-lims1 = np.loadtxt("../run/output.dat", max_rows=1)
+lims1 = np.loadtxt("../run/output_rects.dat", max_rows=1)
 lims = lims1/1.8
 
 artists = []

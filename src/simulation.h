@@ -10,7 +10,9 @@ class Simulation{
         Simulation(): generator(std::chrono::system_clock::now().time_since_epoch().count()) {}
         double footprint();
         int n_of_rects();
-        void print_all() const;
+        double average_x() const;
+        double average_y() const;
+        void print_all(std::ostream& out) const;
         bool overlaps_with_none(Rec& rect);
         void add_random_rectangle(double max_size_of_start, double max_size_of_rects);
         void add_rectangle(Rec rect);
@@ -18,4 +20,5 @@ class Simulation{
         bool translation(int index_of_rect, int direction, double movement);
         bool swap(int index_of_rect1, int index_of_rect2);
         bool rotation(int index_of_rect);
+
 };

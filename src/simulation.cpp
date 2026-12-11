@@ -5,10 +5,27 @@
 #include <random>
 
 
+double Simulation::average_x() const{
+    double total_x = 0;
+    for (int i = 0; i < m_recs.size(); i++){
+        total_x += m_recs[i].m_x_0;
+    }
+    return total_x/m_recs.size();
+}
 
-void Simulation::print_all() const{
+double Simulation::average_y() const{
+    double total_y = 0;
+    for (int i = 0; i < m_recs.size(); i++){
+        total_y += m_recs[i].m_y_0;
+    }
+    return total_y/m_recs.size();
+}
+
+void Simulation::print_all(std::ostream& out) const{
+    double avg_x = average_x();
+    double avg_y = average_y();
     for (int i=0; i < m_recs.size(); i++){
-        std::cout << m_recs[i].m_x_0 << "\t" << m_recs[i].m_y_0 << "\t" << m_recs[i].m_w << "\t" << m_recs[i].m_h << "\n";
+        out << m_recs[i].m_x_0 - avg_x << "\t" << m_recs[i].m_y_0 - avg_y << "\t" << m_recs[i].m_w << "\t" << m_recs[i].m_h << "\n";
     }
 }
 
