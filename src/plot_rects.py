@@ -12,7 +12,7 @@ fig,axs = plt.subplots(1,2)
 i = 0
 
 for rect in rectangles:
-    artists.append(mp.Rectangle((rect[0],rect[1]),rect[2],-rect[3], fill=False,edgecolor=f"C{i}")) 
+    artists.append(mp.Rectangle((rect[0],rect[1]),rect[2],-rect[3],color = f"C{i}"))
     #-rect[3] since I saved the upper left corner and python uses the lower left corner
     if len(artists) < len(rectangles)//2+1:
         axs[0].add_artist(artists[-1])
