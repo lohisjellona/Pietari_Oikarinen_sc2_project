@@ -100,7 +100,7 @@ void Simulation::add_rectangle_by_coords(double x_0, double y_0, double w, doubl
 }
 
 // a random rectangle adding method
-void Simulation::add_random_rectangle(double max_size_of_start, double max_size_of_rects){
+bool Simulation::add_random_rectangle(double max_size_of_start, double max_size_of_rects){
     // takes as arguments the maximum size of the starting square, so it knows where to (try) create the new rectangles
     // also takes as an argument the maximum size for each individual rectangle
 
@@ -113,13 +113,14 @@ void Simulation::add_random_rectangle(double max_size_of_start, double max_size_
 
     // uniform real distributions for the x and y coordinates and the width and height
     std::uniform_real_distribution<double> distribution_xy(area_min_xy,area_max_xy); // this can give values < 0
-    std::uniform_real_distribution<double> distribution_wh(max_size_of_rects/20,max_size_of_rects); // this only gives values > 0
+    std::uniform_real_distribution<double> distribution_wh(max_size_of_rects/10,max_size_of_rects); // this only gives values > 0
     // two different distributions are used, so that we dont have negative width (or width to another direction) because then
     // (x_0, y_0) would not be the topleft corner anymore
 
     // a while loop to try to add a random rectangle a thousand times, because sometimes the rectangle might be too big to add 
     // to an existing configuration
     while ((!is_added)&&(i < 1000)){
+
         // random values for the topleft corner, width and height
         double x_0 = distribution_xy(generator);
         double y_0 = distribution_xy(generator);
@@ -129,11 +130,13 @@ void Simulation::add_random_rectangle(double max_size_of_start, double max_size_
         Rec rect(x_0, y_0, w, h); // a Rec-class object from the values
 
         //adding the rectangle only if it does not overlap with any existing rectangles and it is inside the given starting square
-        if (overlaps_with_none(rect)&&(x_0+w<area_max_xy)&&(y_0-h>area_min_xy)){
+        if ((overlaps_with_none(rect))&&(x_0+w<area_max_xy)&&(y_0-h>area_min_xy)&&(y_0<area_max_xy)&&(x_0>area_min_xy)){
             m_recs.push_back(rect);
             is_added = true; // setting the bool is_added to true to not add anymore rectangles than 1
         }
+        i += 1;
     }
+    return is_added;
 }
 
 // moving a rectangle at a given index in the vector
