@@ -18,3 +18,6 @@ following order
 5: minimum value for temperature c (when will the program stop)
 6: value for alpha (how much c decreases each step)
 7: number of iterations per each c 
+
+The output files now contain the example output with the default parameters
+defined in ../src/project.cpp
