@@ -29,6 +29,7 @@ double Simulation::average_y() const{
 void Simulation::print_all(std::ostream& out) const{
     // this also takes as an argument (pass-by-reference) the location where we want to print these values
     // comes in handy later when we want to automatically write the coordinates in a seperate file (and not redirect from the terminal)
+
     double avg_x = average_x();
     double avg_y = average_y();
     for (int i=0; i < m_recs.size(); i++){
@@ -39,6 +40,7 @@ void Simulation::print_all(std::ostream& out) const{
 
 // calculates the footprint
 double Simulation::footprint() {
+
     // first saving the maximum and minimum values for the first rectangle so we have something to compare with
     double min_x = m_recs[0].min_x();
     double max_x = m_recs[0].max_x();
@@ -90,6 +92,7 @@ void Simulation::add_rectangle(Rec rect){
 
 // this one allows one to add rectangle by coordinates (leftmost x, topmost y, width, height)
 void Simulation::add_rectangle_by_coords(double x_0, double y_0, double w, double h){
+
     // creating a Rec-class object with these coordinates
     Rec rect(x_0, y_0, w, h);
 
