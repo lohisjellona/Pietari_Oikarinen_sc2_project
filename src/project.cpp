@@ -29,12 +29,12 @@ int main(int argc, char *argv[]){
     }
 
     // setting the default values
-    // these default values give a pretty clean result while still running in ~2s
+    // these default values give a pretty clean result while still running in ~4s on the fuksiläppäri at least
     int n_of_rects = 50;
     double max_size_of_rects = 7.0;
     double max_size_of_start_square = 50.0;
     double c_0 = 2.0;
-    double c_min = 0.01;
+    double c_min = 0.005;
     double alpha = 0.99;
     int i_max = 1000;
 
@@ -108,7 +108,7 @@ int main(int argc, char *argv[]){
     // in both of the 'variable'.open the | std::fstream::out is needed to clear out the data already in the file
 
     // this is the algorithm
-    // it runs until c reaches its minimum (given) value
+    // it runs until c reaches its (given) minimum value
     while (c > c_min){ 
         // then for each value of c, the algorithm runs for i steps
         for (int i = 0; i < i_max; i++){ 
